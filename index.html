@@ -27,7 +27,7 @@
             padding: 24px 0 64px;
         }
 
-        /* ---------- ЛОГОТИП ---------- */
+        /* ЛОГОТИП */
         .logo-section {
             display: flex;
             align-items: center;
@@ -73,10 +73,29 @@
             border-radius: 40px;
             font-size: 13px;
             font-weight: 600;
-            letter-spacing: 0.3px;
         }
 
-        /* ---------- ОСНОВНОЙ КОНТЕНТ ---------- */
+        .editor-link {
+            margin-left: auto;
+            background: #0f172a;
+            color: white !important;
+            padding: 12px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.15s;
+            border: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .editor-link:hover {
+            background: #1e293b;
+            transform: translateY(-2px);
+        }
+
         h1 {
             font-weight: 700;
             font-size: 2.5rem;
@@ -98,13 +117,13 @@
             border-radius: 20px;
             padding: 20px 28px;
             margin-bottom: 48px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.03);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
             border: 1px solid #e9edf4;
             display: inline-block;
         }
 
         .protocol-url {
-            font-family: 'SF Mono', 'Menlo', 'Monaco', 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+            font-family: 'SF Mono', monospace;
             font-size: 2rem;
             font-weight: 500;
             background: #f8fafc;
@@ -112,7 +131,6 @@
             border-radius: 60px;
             color: #0f172a;
             border: 1px solid #dce3ec;
-            letter-spacing: -0.01em;
         }
 
         .protocol-url .highlight {
@@ -123,12 +141,12 @@
             border-radius: 40px;
         }
 
-        /* форма регистрации */
+        /* форма */
         .card {
             background: #ffffff;
             border-radius: 28px;
             padding: 36px 40px;
-            box-shadow: 0 20px 35px -8px rgba(0,0,0,0.05), 0 5px 12px -4px rgba(0,0,0,0.02);
+            box-shadow: 0 20px 35px -8px rgba(0,0,0,0.05);
             border: 1px solid #eef2f6;
             margin-bottom: 48px;
         }
@@ -204,8 +222,20 @@
             box-shadow: 0 0 0 4px rgba(37,99,235,0.1);
         }
 
-        .region-select {
-            max-width: 180px;
+        .key-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .generate-key-btn {
+            background: #f1f5f9;
+            border: 1.5px solid #dce3ec;
+            padding: 14px 20px;
+            border-radius: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
         }
 
         .preview-box {
@@ -259,22 +289,12 @@
             box-shadow: 0 14px 24px rgba(15,23,42,0.15);
         }
 
-        .btn:active {
-            transform: translateY(1px);
-            box-shadow: 0 6px 12px rgba(15,23,42,0.1);
-        }
-
         .btn-secondary {
             background: white;
             color: #0f172a;
             border: 1.5px solid #cbd5e1;
             box-shadow: none;
             margin-left: 12px;
-        }
-
-        .btn-secondary:hover {
-            background: #f8fafc;
-            border-color: #94a3b8;
         }
 
         .features-grid {
@@ -296,10 +316,6 @@
             margin-bottom: 8px;
         }
 
-        .feature-item p {
-            color: #475569;
-        }
-
         .footer-note {
             margin-top: 40px;
             color: #62748c;
@@ -309,26 +325,20 @@
             text-align: center;
         }
 
-        .example-hint {
-            background: #f1f5f9;
-            border-radius: 12px;
-            padding: 8px 16px;
-            font-family: monospace;
-            font-size: 0.95rem;
-        }
-
-        @media (max-width: 600px) {
-            .card {
-                padding: 28px 20px;
+        @media (max-width: 700px) {
+            .logo-section {
+                flex-wrap: wrap;
+            }
+            .editor-link {
+                margin-left: 0;
+                width: 100%;
+                justify-content: center;
             }
             .protocol-url {
                 font-size: 1.2rem;
             }
-            .prefix-fixed {
-                font-size: 1rem;
-            }
             .preview-url {
-                font-size: 1.4rem;
+                font-size: 1.3rem;
             }
         }
     </style>
@@ -336,10 +346,10 @@
 <body>
 <div class="container">
     
-    <!-- ЛОГОТИП -->
+    <!-- ЛОГОТИП + КНОПКА РЕДАКТОРА -->
     <div class="logo-section">
         <div class="logo-icon">
-            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 100 100" fill="none">
                 <rect x="22" y="30" width="56" height="48" rx="12" fill="white" stroke="#0F172A" stroke-width="5"/>
                 <circle cx="40" cy="50" r="6" fill="#2563EB"/>
                 <circle cx="60" cy="50" r="6" fill="#2563EB"/>
@@ -352,106 +362,117 @@
         </div>
         <div class="logo-text">
             Mr<span>Robot</span>
-            <span class="badge">доменный регистратор</span>
+            <span class="badge">регистратор mrobot://</span>
         </div>
+        <a href="edit.html" class="editor-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9M16.5 3.5L20 7l-9 9-4 1 1-4 9-9z"/>
+            </svg>
+            Редактор сайтов
+        </a>
     </div>
 
-    <h1>Регистрация доменов mrobot://</h1>
+    <h1>Регистрация домена mrobot://</h1>
     <div class="subhead">
-        Уникальная адресация: <strong>создатель.название.регион</strong> — ваш персональный веб-идентификатор.
+        Создайте свой сайт с уникальным адресом. После регистрации — мгновенный переход.
     </div>
 
-    <!-- ПРИМЕР ФОРМАТА -->
     <div class="protocol-showcase">
         <span class="protocol-url">
             <span class="highlight">mrobot://</span>savva.igri.rus/
         </span>
     </div>
 
-    <!-- КАРТОЧКА РЕГИСТРАЦИИ -->
     <div class="card">
-        <div class="form-title">🔐 Зарегистрировать новый домен</div>
+        <div class="form-title">📝 Новый домен</div>
         <div class="domain-pattern">
-            <strong>Структура:</strong> <code>mrobot://&lt;creator&gt;.&lt;sitename&gt;.&lt;region&gt;/</code><br>
-            <span style="font-size:0.9rem; color:#475569;">creator — ваше имя или псевдоним (например savva, alex, studio51)</span>
+            <code>mrobot://&lt;creator&gt;.&lt;sitename&gt;.&lt;region&gt;/</code> + ключ доступа
         </div>
 
         <form id="domainForm">
-            <!-- ПОЛЕ CREATOR (СОЗДАТЕЛЬ) -->
+            <!-- CREATOR -->
             <div class="input-group">
                 <label>👤 Создатель (creator)</label>
                 <div class="domain-row">
                     <span class="prefix-fixed">mrobot://</span>
-                    <input type="text" id="creator" placeholder="например: savva" value="savva" required pattern="[a-zA-Z0-9\-]+" title="только латиница, цифры и дефис">
-                </div>
-                <div style="font-size:0.85rem; margin-top:6px; color:#5e7188;">ваш уникальный идентификатор, минимум 2 символа</div>
-            </div>
-
-            <!-- НАЗВАНИЕ САЙТА -->
-            <div class="input-group">
-                <label>🌐 Название сайта (sitename)</label>
-                <div class="domain-row">
-                    <span class="prefix-fixed">.</span>
-                    <input type="text" id="sitename" placeholder="например: igri" value="igri" required pattern="[a-zA-Z0-9\-]+">
+                    <input type="text" id="creator" placeholder="savva" value="savva" required pattern="[a-zA-Z0-9\-]+">
                 </div>
             </div>
 
-            <!-- РЕГИОН -->
+            <!-- SITENAME -->
             <div class="input-group">
-                <label>📍 Регион (region)</label>
+                <label>🌐 Название (sitename)</label>
                 <div class="domain-row">
                     <span class="prefix-fixed">.</span>
-                    <select id="regionSelect" class="region-select">
+                    <input type="text" id="sitename" placeholder="igri" value="igri" required pattern="[a-zA-Z0-9\-]+">
+                </div>
+            </div>
+
+            <!-- REGION -->
+            <div class="input-group">
+                <label>📍 Регион</label>
+                <div class="domain-row">
+                    <span class="prefix-fixed">.</span>
+                    <select id="regionSelect">
                         <option value="rus" selected>rus</option>
                         <option value="global">global</option>
                         <option value="eu">eu</option>
                         <option value="asia">asia</option>
                         <option value="us">us</option>
-                        <option value="latam">latam</option>
                     </select>
-                    <span style="margin-left: 8px; font-family: monospace;">/</span>
+                    <span class="prefix-fixed">/</span>
                 </div>
+            </div>
+
+            <!-- КЛЮЧ ДОСТУПА -->
+            <div class="input-group">
+                <label>🔑 Ключ домена (для управления)</label>
+                <div class="key-input-wrapper">
+                    <input type="text" id="domainKey" placeholder="секретный ключ" value="mr-robot-2026-secure" style="flex:2;">
+                    <button type="button" class="generate-key-btn" id="generateKeyBtn">🔄 Сгенерировать</button>
+                </div>
+                <div style="font-size:0.85rem; margin-top:6px; color:#5e7188;">Сохраните ключ — он понадобится для редактирования.</div>
             </div>
 
             <!-- ПРЕДПРОСМОТР -->
             <div class="preview-box">
-                <div class="preview-label">полный адрес</div>
+                <div class="preview-label">ваш адрес</div>
                 <div class="preview-url" id="urlPreview">
                     <span class="mrobot">mrobot://</span>savva.igri.rus/
                 </div>
             </div>
 
-            <div style="display: flex; align-items: center; flex-wrap: wrap;">
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
                 <button type="submit" class="btn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><path d="M20 12H4M12 4v16"/><circle cx="12" cy="12" r="9"/></svg>
-                    Проверить и зарегистрировать
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 12H4M12 4v16"/><circle cx="12" cy="12" r="9"/>
+                    </svg>
+                    Зарегистрировать и перейти на сайт
                 </button>
                 <button type="button" class="btn btn-secondary" id="fillExampleBtn">
-                    🔄 Пример "savva.igri.rus"
+                    🔄 savva.igri.rus
                 </button>
             </div>
-            <p style="margin-top: 18px; font-size:0.9rem; color:#4b6589;">Домен будет активен сразу после проверки уникальности. Поддержка mrobot:// протокола включена.</p>
         </form>
     </div>
 
-    <!-- ПРЕИМУЩЕСТВА -->
     <div class="features-grid">
         <div class="feature-item">
-            <h3>🧑‍💻 creator — ваша подпись</h3>
-            <p>Любой сайт начинается с имени создателя. Удобно для портфолио и команд.</p>
+            <h3>🧩 Реальный сайт</h3>
+            <p>После регистрации создаётся полноценная страница с данными о домене и примером контента.</p>
         </div>
         <div class="feature-item">
-            <h3>🌍 Гибкие регионы</h3>
-            <p>rus, eu, asia, us — выбирайте ближайшую зону для быстрой загрузки.</p>
+            <h3>✏️ Редактор</h3>
+            <p>Кнопка «Редактор» ведёт на edit.html — там можно будет менять содержимое (заготовка).</p>
         </div>
         <div class="feature-item">
-            <h3>🔒 Приватный WHOIS</h3>
-            <p>Данные о владельце не публикуются. Только вы контролируете домен.</p>
+            <h3>🔐 Ключ владельца</h3>
+            <p>Только обладатель ключа сможет редактировать сайт через панель управления.</p>
         </div>
     </div>
 
     <div class="footer-note">
-        Mr Robot — независимый регистратор доменов в системе mrobot:// • © 2026
+        Mr Robot — независимый регистратор mrobot:// • все домены активны сразу
     </div>
 </div>
 
@@ -460,69 +481,280 @@
         const creatorInput = document.getElementById('creator');
         const sitenameInput = document.getElementById('sitename');
         const regionSelect = document.getElementById('regionSelect');
+        const domainKeyInput = document.getElementById('domainKey');
         const previewSpan = document.getElementById('urlPreview');
 
+        // Обновление предпросмотра
         function updatePreview() {
             let creator = creatorInput.value.trim() || 'savva';
             let sitename = sitenameInput.value.trim() || 'igri';
             let region = regionSelect.value;
             
-            // базовая очистка
-            creator = creator.replace(/[^a-zA-Z0-9\-]/g, '').substring(0, 40);
-            sitename = sitename.replace(/[^a-zA-Z0-9\-]/g, '').substring(0, 40);
-            if (creator === '') creator = 'creator';
-            if (sitename === '') sitename = 'site';
+            creator = creator.replace(/[^a-zA-Z0-9\-]/g, '').substring(0, 40) || 'creator';
+            sitename = sitename.replace(/[^a-zA-Z0-9\-]/g, '').substring(0, 40) || 'site';
             
-            const fullUrl = `mrobot://${creator}.${sitename}.${region}/`;
             previewSpan.innerHTML = `<span class="mrobot">mrobot://</span>${creator}.${sitename}.${region}/`;
         }
 
-        // слушатели
         creatorInput.addEventListener('input', updatePreview);
         sitenameInput.addEventListener('input', updatePreview);
         regionSelect.addEventListener('change', updatePreview);
 
-        // кнопка примера
+        // Генерация случайного ключа
+        function generateRandomKey() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+            let key = '';
+            for (let i = 0; i < 24; i++) {
+                key += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return key;
+        }
+
+        document.getElementById('generateKeyBtn').addEventListener('click', function() {
+            domainKeyInput.value = generateRandomKey();
+        });
+
         document.getElementById('fillExampleBtn').addEventListener('click', function() {
             creatorInput.value = 'savva';
             sitenameInput.value = 'igri';
             regionSelect.value = 'rus';
+            domainKeyInput.value = 'example-key-2026';
             updatePreview();
         });
 
-        // форма — имитация регистрации
+        // СОЗДАНИЕ СТРАНИЦЫ САЙТА
+        function createSitePage(creator, sitename, region, domainKey) {
+            const domain = `${creator}.${sitename}.${region}`;
+            const fullUrl = `mrobot://${domain}/`;
+            
+            // Создаём красивую HTML страницу
+            const pageContent = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${domain} — сайт на mrobot://</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(145deg, #f0f4fa 0%, #e6ecf3 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 24px;
+        }
+        .site-card {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 48px 40px;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.15), 0 0 0 1px rgba(37,99,235,0.1);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        .protocol-badge {
+            display: inline-block;
+            background: #0f172a;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-family: 'SF Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+            border: 1px solid #334155;
+        }
+        .protocol-badge .mrobot-part {
+            color: #60a5fa;
+        }
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0b1e3c;
+            margin-bottom: 16px;
+        }
+        .domain-info {
+            background: #ffffffd6;
+            border-radius: 28px;
+            padding: 28px 32px;
+            margin: 32px 0;
+            border: 1px solid #cfdde9;
+        }
+        .info-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-label {
+            width: 160px;
+            font-weight: 650;
+            color: #1e4bd2;
+        }
+        .info-value {
+            font-family: 'SF Mono', monospace;
+            font-weight: 500;
+            color: #0f172a;
+        }
+        .sample-content {
+            margin-top: 32px;
+            padding: 24px;
+            background: #f8fafc;
+            border-radius: 24px;
+            border-left: 6px solid #2563eb;
+        }
+        .key-hint {
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: #475569;
+            background: #eef2ff;
+            padding: 16px 20px;
+            border-radius: 20px;
+        }
+        .edit-link {
+            display: inline-block;
+            margin-top: 28px;
+            background: #0f172a;
+            color: white;
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            transition: 0.15s;
+            border: 1px solid #334155;
+        }
+        .edit-link:hover { background: #1e293b; }
+    </style>
+</head>
+<body>
+    <div class="site-card">
+        <div class="protocol-badge">
+            <span class="mrobot-part">mrobot://</span>${domain}/
+        </div>
+        <h1>✨ Сайт активен</h1>
+        <p style="font-size:1.3rem; color:#334155;">Домен зарегистрирован в системе Mr Robot и готов к работе.</p>
+        
+        <div class="domain-info">
+            <div class="info-row">
+                <span class="info-label">Создатель (creator)</span>
+                <span class="info-value">${creator}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Название (sitename)</span>
+                <span class="info-value">${sitename}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Регион</span>
+                <span class="info-value">.${region}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Полный адрес</span>
+                <span class="info-value">${fullUrl}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Ключ доступа</span>
+                <span class="info-value">${domainKey}</span>
+            </div>
+        </div>
+        
+        <div class="sample-content">
+            <h3 style="margin-bottom:12px;">📄 Пример контента</h3>
+            <p>Добро пожаловать на сайт <strong>${creator}.${sitename}.${region}</strong>. Это автоматически сгенерированная стартовая страница. Вы можете изменить её через редактор.</p>
+            <p style="margin-top:12px;">Система mrobot:// обеспечивает прямую адресацию без посредников. Ваш сайт уже в сети.</p>
+        </div>
+        
+        <div class="key-hint">
+            ⚡ Для редактирования сайта используйте ключ: <code style="background:#1e293b; color:#b9d1f0; padding:4px 8px; border-radius:12px;">${domainKey}</code><br>
+            Перейдите в <a href="edit.html" style="color:#2563eb;">редактор</a> и укажите домен и ключ.
+        </div>
+        
+        <a href="edit.html" class="edit-link">✏️ Перейти в редактор</a>
+        <p style="margin-top:24px; opacity:0.7;">Mr Robot — регистратор mrobot://</p>
+    </div>
+</body>
+</html>`;
+            
+            // Сохраняем страницу в sessionStorage (для демонстрации)
+            // В реальном приложении здесь был бы запрос на сервер
+            const siteData = {
+                creator,
+                sitename,
+                region,
+                domainKey,
+                fullUrl,
+                html: pageContent,
+                created: new Date().toISOString()
+            };
+            
+            // Используем sessionStorage как хранилище созданных сайтов
+            let sites = JSON.parse(sessionStorage.getItem('mrobot_sites') || '{}');
+            sites[domain] = siteData;
+            sessionStorage.setItem('mrobot_sites', JSON.stringify(sites));
+            
+            return { domain, pageContent };
+        }
+
+        // ОБРАБОТКА ФОРМЫ
         document.getElementById('domainForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
             let creator = creatorInput.value.trim();
             let sitename = sitenameInput.value.trim();
             let region = regionSelect.value;
+            let domainKey = domainKeyInput.value.trim();
             
+            // Очистка
             creator = creator.replace(/[^a-zA-Z0-9\-]/g, '');
             sitename = sitename.replace(/[^a-zA-Z0-9\-]/g, '');
             
             if (creator.length < 2) {
-                alert('Имя создателя должно содержать минимум 2 символа (латиница, цифры, дефис)');
+                alert('Имя создателя должно содержать минимум 2 символа');
                 return;
             }
             if (sitename.length < 2) {
                 alert('Название сайта должно содержать минимум 2 символа');
                 return;
             }
+            if (!domainKey) {
+                alert('Укажите ключ домена (или сгенерируйте)');
+                return;
+            }
             
-            const domain = `mrobot://${creator}.${sitename}.${region}/`;
+            const domain = `${creator}.${sitename}.${region}`;
             
-            // имитация успешной регистрации
-            alert(`✅ Домен ${domain} успешно зарегистрирован!\n(демонстрационный режим — данные сохранены в сессии)`);
+            // Проверка: не занят ли домен?
+            const sites = JSON.parse(sessionStorage.getItem('mrobot_sites') || '{}');
+            if (sites[domain]) {
+                alert(`Домен ${domain} уже зарегистрирован! Выберите другое имя.`);
+                return;
+            }
             
-            // дополнительно можно показать в консоли
-            console.log(`[MrRobot] Зарегистрирован домен: ${domain}`);
+            // Создаём страницу
+            const { pageContent } = createSitePage(creator, sitename, region, domainKey);
+            
+            // Открываем новое окно/вкладку с созданным сайтом
+            const newWindow = window.open('', '_blank');
+            if (newWindow) {
+                newWindow.document.write(pageContent);
+                newWindow.document.close();
+            } else {
+                alert('Браузер заблокировал всплывающее окно. Разрешите открытие или сайт сохранён в сессии.');
+                // fallback: показать в этом же окне?
+                document.write(pageContent);
+                return;
+            }
+            
+            // Опционально показываем уведомление на основной странице
+            alert(`✅ Домен mrobot://${domain}/ зарегистрирован! Сайт открыт в новой вкладке.`);
         });
 
-        // инициализация
         updatePreview();
     })();
 </script>
-
 </body>
-  </html>
+    </html>
